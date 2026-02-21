@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite_data:/app/data
+      - ./config.yml:/app/config.yml:ro
+
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: >
+      sh -c "pip install --no-cache-dir -e .[dev] &&
+             ruff check app tests web scripts &&
+             pytest -q"
+    volumes:
+      - ./config.yml:/app/config.yml:ro
+
+volumes:
+  sqlite_data:

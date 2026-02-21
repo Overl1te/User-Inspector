@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+data
+dist
+build
+user_inspector.egg-info
+config.yml
+web/reports

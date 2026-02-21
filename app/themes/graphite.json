@@ -1,0 +1,22 @@
+{
+  "id": "graphite",
+  "order": 60,
+  "palette": {
+    "bg_start": "#0E1117",
+    "bg_end": "#161B24",
+    "border": "#3A4558",
+    "panel": "#1A2130",
+    "overlay": "#131A26",
+    "chip_bg": "#242E42",
+    "chip_text": "#D2DBEB",
+    "text": "#F3F6FC",
+    "muted": "#A9B4C9",
+    "accent": "#7AA2F7",
+    "accent_2": "#8BD5CA",
+    "accent_soft": "#2A344A",
+    "track": "#34415A",
+    "pass": "#4ADE80",
+    "warn": "#FBBF24",
+    "fail": "#F87171"
+  }
+}

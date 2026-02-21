@@ -1,0 +1,22 @@
+{
+  "id": "mint",
+  "order": 110,
+  "palette": {
+    "bg_start": "#0C1F1B",
+    "bg_end": "#123029",
+    "border": "#2E6C61",
+    "panel": "#15362F",
+    "overlay": "#102B25",
+    "chip_bg": "#1D4A40",
+    "chip_text": "#CFF7EE",
+    "text": "#E9FFF8",
+    "muted": "#A7D6CC",
+    "accent": "#2DD4BF",
+    "accent_2": "#34D399",
+    "accent_soft": "#24584D",
+    "track": "#2C6559",
+    "pass": "#4ADE80",
+    "warn": "#FBBF24",
+    "fail": "#F87171"
+  }
+}

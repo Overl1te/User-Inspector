@@ -1,0 +1,22 @@
+{
+  "id": "nord",
+  "order": 70,
+  "palette": {
+    "bg_start": "#1C2433",
+    "bg_end": "#243247",
+    "border": "#516B8C",
+    "panel": "#27374D",
+    "overlay": "#1F2C3F",
+    "chip_bg": "#314561",
+    "chip_text": "#D7E5F8",
+    "text": "#ECF3FF",
+    "muted": "#B5C8E1",
+    "accent": "#88C0D0",
+    "accent_2": "#81A1C1",
+    "accent_soft": "#344A68",
+    "track": "#3B5270",
+    "pass": "#4ADE80",
+    "warn": "#F8C146",
+    "fail": "#F38BA8"
+  }
+}

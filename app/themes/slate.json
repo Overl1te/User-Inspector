@@ -1,0 +1,22 @@
+{
+  "id": "slate",
+  "order": 120,
+  "palette": {
+    "bg_start": "#0F172A",
+    "bg_end": "#16233B",
+    "border": "#334155",
+    "panel": "#1B2A43",
+    "overlay": "#142036",
+    "chip_bg": "#243755",
+    "chip_text": "#DBEAFE",
+    "text": "#F1F5F9",
+    "muted": "#B6C4DA",
+    "accent": "#38BDF8",
+    "accent_2": "#60A5FA",
+    "accent_soft": "#2C4264",
+    "track": "#334A6E",
+    "pass": "#4ADE80",
+    "warn": "#F59E0B",
+    "fail": "#F87171"
+  }
+}

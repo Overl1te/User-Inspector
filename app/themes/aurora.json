@@ -1,0 +1,22 @@
+{
+  "id": "aurora",
+  "order": 140,
+  "palette": {
+    "bg_start": "#121628",
+    "bg_end": "#1B2140",
+    "border": "#4B4F7A",
+    "panel": "#1E2550",
+    "overlay": "#171E3D",
+    "chip_bg": "#2A3270",
+    "chip_text": "#E4E9FF",
+    "text": "#F4F6FF",
+    "muted": "#BDC6F4",
+    "accent": "#22D3EE",
+    "accent_2": "#A78BFA",
+    "accent_soft": "#303A78",
+    "track": "#3D4A8A",
+    "pass": "#34D399",
+    "warn": "#FBBF24",
+    "fail": "#FB7185"
+  }
+}

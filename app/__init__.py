@@ -1,0 +1,1 @@
+"""User Inspector application package."""

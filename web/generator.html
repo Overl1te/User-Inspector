@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Inspector - Generator</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-page="generator" data-lang="en">
+  <main class="container container-generator">
+    <section class="card span-12 generator-hero">
+      <div id="gen-lang-switch" class="lang-switch lang-en">
+        <a class="link active" href="#" data-lang="en">EN</a>
+        <a class="link" href="#" data-lang="ru">RU</a>
+      </div>
+      <p id="gen-kicker" class="kicker">EMBEDDABLE STATS</p>
+      <h1 id="gen-title-heading">User stats generator</h1>
+      <p id="gen-subtitle" class="muted">Build user card or top languages card URLs, preview, and copy Markdown.</p>
+      <a id="gen-back" class="link" href="./index.html">Back to homepage</a>
+    </section>
+
+    <section class="card span-4 generator-controls">
+      <h2 id="gen-config-title">Configuration</h2>
+
+      <label id="gen-import-label" for="gen-import-input">Import by username / API URL / Markdown</label>
+      <div class="gen-import-row">
+        <input id="gen-import-input" type="text" placeholder="octocat or ![Card](https://.../api?...)" autocomplete="off">
+        <button id="gen-import-btn" type="button" class="button secondary">Import</button>
+      </div>
+      <p id="gen-import-error" class="error"></p>
+
+      <label id="gen-username-label" for="gen-username">GitHub username</label>
+      <input id="gen-username" type="text" value="">
+
+      <label id="gen-kind-label" for="gen-kind">Card type</label>
+      <select id="gen-kind">
+        <option value="user">User stats</option>
+        <option value="top-langs">Top languages</option>
+      </select>
+
+      <label id="gen-format-label" for="gen-format">Format</label>
+      <select id="gen-format">
+        <option value="svg">SVG</option>
+        <option value="json">JSON</option>
+      </select>
+
+      <label id="gen-theme-label" for="gen-theme">Theme</label>
+      <select id="gen-theme"></select>
+      <button id="gen-theme-random" type="button" class="button secondary button-compact">Random theme</button>
+
+      <section id="gen-custom-theme-panel" class="custom-theme-panel hidden">
+        <h3 id="gen-custom-theme-title">Custom palette</h3>
+        <p id="gen-custom-theme-hint" class="muted custom-theme-hint">Set color palette manually for SVG card.</p>
+        <label id="gen-theme-preset-label" for="gen-theme-preset">Palette preset</label>
+        <select id="gen-theme-preset">
+          <option value="ocean">Ocean Breeze</option>
+          <option value="ember">Ember</option>
+          <option value="neon">Neon Pulse</option>
+          <option value="paper">Paper</option>
+          <option value="forest">Forest Ink</option>
+        </select>
+        <div class="generator-inline-actions">
+          <button id="gen-apply-preset" type="button" class="button secondary button-compact">Apply preset</button>
+          <button id="gen-randomize-palette" type="button" class="button secondary button-compact">Randomize</button>
+          <button id="gen-reset-palette" type="button" class="button secondary button-compact">Reset palette</button>
+        </div>
+        <div class="custom-theme-grid">
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-bg_start" for="gen-color-bg_start">BG start</label>
+              <button type="button" class="gen-color-random" data-color-key="bg_start" title="Randomize BG start">🎉</button>
+            </div>
+            <input id="gen-color-bg_start" type="color" value="#F8FBFF">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-bg_end" for="gen-color-bg_end">BG end</label>
+              <button type="button" class="gen-color-random" data-color-key="bg_end" title="Randomize BG end">🎉</button>
+            </div>
+            <input id="gen-color-bg_end" type="color" value="#EEF5FF">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-border" for="gen-color-border">Border</label>
+              <button type="button" class="gen-color-random" data-color-key="border" title="Randomize Border">🎉</button>
+            </div>
+            <input id="gen-color-border" type="color" value="#A8CBFF">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-panel" for="gen-color-panel">Panel</label>
+              <button type="button" class="gen-color-random" data-color-key="panel" title="Randomize Panel">🎉</button>
+            </div>
+            <input id="gen-color-panel" type="color" value="#FFFFFF">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-overlay" for="gen-color-overlay">Overlay</label>
+              <button type="button" class="gen-color-random" data-color-key="overlay" title="Randomize Overlay">🎉</button>
+            </div>
+            <input id="gen-color-overlay" type="color" value="#EDF4FF">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-chip_bg" for="gen-color-chip_bg">Chip background</label>
+              <button type="button" class="gen-color-random" data-color-key="chip_bg" title="Randomize Chip background">🎉</button>
+            </div>
+            <input id="gen-color-chip_bg" type="color" value="#E7F0FF">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-chip_text" for="gen-color-chip_text">Chip text</label>
+              <button type="button" class="gen-color-random" data-color-key="chip_text" title="Randomize Chip text">🎉</button>
+            </div>
+            <input id="gen-color-chip_text" type="color" value="#2D4E83">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-text" for="gen-color-text">Text</label>
+              <button type="button" class="gen-color-random" data-color-key="text" title="Randomize Text">🎉</button>
+            </div>
+            <input id="gen-color-text" type="color" value="#14284B">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-muted" for="gen-color-muted">Muted text</label>
+              <button type="button" class="gen-color-random" data-color-key="muted" title="Randomize Muted text">🎉</button>
+            </div>
+            <input id="gen-color-muted" type="color" value="#3F6191">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-accent" for="gen-color-accent">Accent</label>
+              <button type="button" class="gen-color-random" data-color-key="accent" title="Randomize Accent">🎉</button>
+            </div>
+            <input id="gen-color-accent" type="color" value="#16A4E0">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-accent_2" for="gen-color-accent_2">Accent 2</label>
+              <button type="button" class="gen-color-random" data-color-key="accent_2" title="Randomize Accent 2">🎉</button>
+            </div>
+            <input id="gen-color-accent_2" type="color" value="#1AB9A2">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-accent_soft" for="gen-color-accent_soft">Soft accent</label>
+              <button type="button" class="gen-color-random" data-color-key="accent_soft" title="Randomize Soft accent">🎉</button>
+            </div>
+            <input id="gen-color-accent_soft" type="color" value="#B8DBFF">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-track" for="gen-color-track">Track</label>
+              <button type="button" class="gen-color-random" data-color-key="track" title="Randomize Track">🎉</button>
+            </div>
+            <input id="gen-color-track" type="color" value="#D3E3FB">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-pass" for="gen-color-pass">PASS color</label>
+              <button type="button" class="gen-color-random" data-color-key="pass" title="Randomize PASS color">🎉</button>
+            </div>
+            <input id="gen-color-pass" type="color" value="#0F7F39">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-warn" for="gen-color-warn">WARN color</label>
+              <button type="button" class="gen-color-random" data-color-key="warn" title="Randomize WARN color">🎉</button>
+            </div>
+            <input id="gen-color-warn" type="color" value="#B55A0C">
+          </div>
+          <div class="custom-color-field">
+            <div class="custom-color-head">
+              <label id="gen-color-label-fail" for="gen-color-fail">FAIL color</label>
+              <button type="button" class="gen-color-random" data-color-key="fail" title="Randomize FAIL color">🎉</button>
+            </div>
+            <input id="gen-color-fail" type="color" value="#BE1D2D">
+          </div>
+        </div>
+      </section>
+
+      <label id="gen-locale-label" for="gen-locale">Locale</label>
+      <select id="gen-locale">
+        <option value="en">en</option>
+        <option value="ru">ru</option>
+      </select>
+
+      <label id="gen-title-label" for="gen-title">Custom title</label>
+      <input id="gen-title" type="text" placeholder="Optional title">
+
+      <label id="gen-hide-label" for="gen-hide-panel">Fields (enabled by default)</label>
+      <details id="gen-hide-panel" class="multi-select">
+        <summary class="multi-select-summary">
+          <span id="gen-hide-summary-text">All enabled</span>
+        </summary>
+        <div class="multi-select-list">
+          <div class="multi-select-tools">
+            <button id="gen-hide-select-all" type="button" class="button secondary button-compact">Enable all</button>
+            <button id="gen-hide-clear" type="button" class="button secondary button-compact">Disable all</button>
+          </div>
+          <label class="multi-select-option"><input class="gen-hide-option" type="checkbox" value="avatar" data-kinds="user" checked> <span id="gen-hide-avatar">Avatar</span></label>
+          <label class="multi-select-option"><input class="gen-hide-option" type="checkbox" value="bio" data-kinds="user" checked> <span id="gen-hide-bio">Bio</span></label>
+          <label class="multi-select-option"><input class="gen-hide-option" type="checkbox" value="followers" data-kinds="user" checked> <span id="gen-hide-followers">Followers</span></label>
+          <label class="multi-select-option"><input class="gen-hide-option" type="checkbox" value="following" data-kinds="user" checked> <span id="gen-hide-following">Following</span></label>
+          <label class="multi-select-option"><input class="gen-hide-option" type="checkbox" value="repos" data-kinds="user" checked> <span id="gen-hide-repos">Repos</span></label>
+          <label class="multi-select-option"><input class="gen-hide-option" type="checkbox" value="gists" data-kinds="user" checked> <span id="gen-hide-gists">Gists</span></label>
+          <label class="multi-select-option"><input class="gen-hide-option" type="checkbox" value="stars" data-kinds="user" checked> <span id="gen-hide-stars">Stars</span></label>
+          <label class="multi-select-option"><input class="gen-hide-option" type="checkbox" value="forks" data-kinds="user" checked> <span id="gen-hide-forks">Forks</span></label>
+          <label class="multi-select-option"><input class="gen-hide-option" type="checkbox" value="footer" data-kinds="user,top-langs" checked> <span id="gen-hide-footer">Footer</span></label>
+        </div>
+      </details>
+      <input id="gen-hide" type="hidden" value="">
+
+      <label class="toggle">
+        <input id="gen-show-border" type="checkbox" checked>
+        <span id="gen-show-border-label">Show border</span>
+      </label>
+
+      <label id="gen-width-label" for="gen-width">Card width</label>
+      <input id="gen-width" type="number" min="640" max="1400" value="760">
+
+      <div id="gen-langs-group">
+        <label id="gen-langs-label" for="gen-langs">Languages count</label>
+        <input id="gen-langs" type="number" min="1" max="10" value="6">
+      </div>
+
+      <label class="toggle">
+        <input id="gen-animate" type="checkbox" checked>
+        <span id="gen-animate-label">Enable animation</span>
+      </label>
+
+      <label id="gen-animation-label" for="gen-animation">Animation mode</label>
+      <select id="gen-animation">
+        <option value="all">all</option>
+        <option value="soft">soft</option>
+        <option value="bars">bars</option>
+        <option value="none">none</option>
+      </select>
+
+      <label id="gen-duration-label" for="gen-duration">Animation duration (ms)</label>
+      <input id="gen-duration" type="number" min="350" max="7000" value="1400">
+
+      <label id="gen-cache-label" for="gen-cache-seconds">Cache seconds</label>
+      <input id="gen-cache-seconds" type="number" min="0" max="86400" value="21600">
+
+      <label id="gen-exclude-label" for="gen-exclude-repos">Exclude repos</label>
+      <input id="gen-exclude-repos" type="text" placeholder="repo1,repo2">
+
+      <label class="toggle">
+        <input id="gen-include-forks" type="checkbox">
+        <span id="gen-include-forks-label">Include forks</span>
+      </label>
+
+      <label class="toggle">
+        <input id="gen-include-archived" type="checkbox">
+        <span id="gen-include-archived-label">Include archived</span>
+      </label>
+    </section>
+
+    <section class="card span-8 generator-preview">
+      <div class="category-head">
+        <h2 id="gen-preview-title">Preview</h2>
+        <div class="actions">
+          <button id="gen-copy-url" type="button" class="button">Copy URL</button>
+          <button id="gen-copy-md" type="button" class="button secondary">Copy Markdown</button>
+          <a id="gen-open-url" class="button secondary" href="#" target="_blank" rel="noopener">Open URL</a>
+        </div>
+      </div>
+
+      <label id="gen-url-label" for="gen-url">Generated URL</label>
+      <textarea id="gen-url" rows="3" class="generator-textarea"></textarea>
+
+      <label id="gen-md-label" for="gen-md">Markdown embed</label>
+      <textarea id="gen-md" rows="2" class="generator-textarea"></textarea>
+
+      <p id="gen-api-warning" class="error hidden"></p>
+
+      <div id="gen-svg-wrap" class="generator-svg-wrap">
+        <img id="gen-preview-image" alt="Generated preview" loading="lazy">
+      </div>
+      <pre id="gen-preview-json" class="generator-json hidden"></pre>
+    </section>
+  </main>
+  <script src="./config.js"></script>
+  <script src="./generator.js"></script>
+</body>
+</html>

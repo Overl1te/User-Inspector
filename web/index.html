@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Inspector - Pages</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-page="pages" data-lang="en">
+  <main class="container container-home container-report">
+    <section class="card hero-card span-12">
+      <div id="lang-switch" class="lang-switch lang-en">
+        <a class="link active" href="#" data-lang="en">EN</a>
+        <a class="link" href="#" data-lang="ru">RU</a>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p id="hero-kicker" class="kicker">USER STATISTICS</p>
+          <h1 id="hero-title">User Inspector</h1>
+          <p id="hero-subtitle" class="muted lead">Generate embeddable GitHub user cards (user stats + top languages).</p>
+          <form id="user-form" class="scan-form">
+            <label id="user-label" for="username">GitHub username</label>
+            <input id="username" type="text" placeholder="octocat" required>
+            <button id="load-btn" type="submit">Load cards</button>
+          </form>
+          <p id="form-error" class="error"></p>
+          <a id="open-generator" class="link" href="./generator.html">Open SVG/JSON generator</a>
+        </div>
+        <aside class="hero-side">
+          <div class="preview-card">
+            <span id="preview-user-label">User card</span>
+            <strong>/api?kind=user</strong>
+          </div>
+          <div class="preview-card">
+            <span id="preview-langs-label">Top languages card</span>
+            <strong>/api?kind=top-langs</strong>
+          </div>
+          <div class="preview-card">
+            <span id="preview-api-label">API</span>
+            <strong id="preview-api-value">vercel api</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card span-12">
+      <div class="category-head">
+        <h2 id="preview-title">Preview</h2>
+      </div>
+      <div id="preview-placeholder" class="muted">Enter username to render cards.</div>
+      <div id="preview-images" class="hidden">
+        <div class="generator-svg-wrap" style="margin-bottom:0.8rem;">
+          <img id="preview-user" alt="User stats card" loading="lazy">
+        </div>
+        <div class="generator-svg-wrap">
+          <img id="preview-langs" alt="Top languages card" loading="lazy">
+        </div>
+        <div class="actions" style="margin-top:0.85rem;">
+          <button id="copy-user-url" type="button" class="button secondary">Copy user URL</button>
+          <button id="copy-langs-url" type="button" class="button secondary">Copy langs URL</button>
+          <button id="copy-markdown" type="button" class="button">Copy Markdown</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

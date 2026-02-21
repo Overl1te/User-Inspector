@@ -1,0 +1,22 @@
+{
+  "id": "mono",
+  "order": 130,
+  "palette": {
+    "bg_start": "#0F0F11",
+    "bg_end": "#1A1A1E",
+    "border": "#3A3A42",
+    "panel": "#1C1C21",
+    "overlay": "#141418",
+    "chip_bg": "#2A2A31",
+    "chip_text": "#E5E7EB",
+    "text": "#FAFAFA",
+    "muted": "#B8BBC4",
+    "accent": "#A1A1AA",
+    "accent_2": "#D4D4D8",
+    "accent_soft": "#32323A",
+    "track": "#3E3E47",
+    "pass": "#4ADE80",
+    "warn": "#FBBF24",
+    "fail": "#F87171"
+  }
+}

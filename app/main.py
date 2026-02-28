@@ -107,7 +107,7 @@ async def metrics() -> PlainTextResponse:
     return PlainTextResponse("\n".join(lines) + "\n")
 
 
-@app.get("/api/stats/user/{username}.json")
+@app.api_route("/api/stats/user/{username}.json", methods=["GET", "HEAD"])
 async def user_stats_json(
     username: str,
     fields: str | None = None,
@@ -130,7 +130,7 @@ async def user_stats_json(
     return JSONResponse(payload)
 
 
-@app.get("/api/stats/user/{username}.svg")
+@app.api_route("/api/stats/user/{username}.svg", methods=["GET", "HEAD"])
 async def user_stats_svg(
     username: str,
     theme: str = "ocean",
@@ -223,7 +223,7 @@ async def user_stats_svg(
     return Response(content=svg, media_type="image/svg+xml", headers=_svg_cache_headers(cache_seconds))
 
 
-@app.get("/api/stats/top-langs/{username}.json")
+@app.api_route("/api/stats/top-langs/{username}.json", methods=["GET", "HEAD"])
 async def top_langs_json(
     username: str,
     fields: str | None = None,
@@ -244,7 +244,7 @@ async def top_langs_json(
     return JSONResponse(payload)
 
 
-@app.get("/api/stats/top-langs/{username}.svg")
+@app.api_route("/api/stats/top-langs/{username}.svg", methods=["GET", "HEAD"])
 async def top_langs_svg(
     username: str,
     theme: str = "ocean",
@@ -339,7 +339,7 @@ async def top_langs_svg(
     return Response(content=svg, media_type="image/svg+xml", headers=_svg_cache_headers(cache_seconds))
 
 
-@app.get("/api")
+@app.api_route("/api", methods=["GET", "HEAD"])
 async def readme_stats_api(
     username: str | None = None,
     user: str | None = None,
@@ -492,7 +492,7 @@ async def readme_stats_api(
     return Response(content=svg, media_type="image/svg+xml", headers=_svg_cache_headers(cache_seconds))
 
 
-@app.get("/api/top-langs")
+@app.api_route("/api/top-langs", methods=["GET", "HEAD"])
 async def top_langs_compat_endpoint(
     username: str | None = None,
     user: str | None = None,

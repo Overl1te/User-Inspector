@@ -1,4 +1,4 @@
-from app.main import _collect_custom_theme, _normalize_hex_color, _select_dict_fields
+from app.main import _collect_custom_theme, _normalize_hex_color, _select_dict_fields, app
 
 
 def test_normalize_hex_color_accepts_hashless_values() -> None:
@@ -31,3 +31,21 @@ def test_collect_custom_theme_maps_compat_colors() -> None:
 def test_select_dict_fields_returns_only_requested_keys() -> None:
     source = {"followers": 10, "following": 5, "total_stars": 22}
     assert _select_dict_fields(source, "followers,total_stars") == {"followers": 10, "total_stars": 22}
+
+
+def test_stats_api_routes_allow_head() -> None:
+    methods_by_path = {
+        route.path: set(route.methods or set())
+        for route in app.routes
+        if getattr(route, "path", "").startswith("/api")
+    }
+    for path in (
+        "/api",
+        "/api/top-langs",
+        "/api/stats/user/{username}.json",
+        "/api/stats/user/{username}.svg",
+        "/api/stats/top-langs/{username}.json",
+        "/api/stats/top-langs/{username}.svg",
+    ):
+        assert "GET" in methods_by_path[path]
+        assert "HEAD" in methods_by_path[path]
